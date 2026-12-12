@@ -20,7 +20,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
       - run: chmod +x gradlew && ./gradlew build --no-daemon
       - name: 依存関係の一覧（監査ログ用）
         run: ./gradlew dependencies --configuration runtimeClasspath --no-daemon | grep -E 'spring-(core|web)|tomcat-embed-core|jackson-databind|mysql-connector' | sort -u | head -20
