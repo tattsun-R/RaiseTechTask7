@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 0 * * 1" # 毎週月曜 09:23 JST（依存の脆弱性の新規公開を検知）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew && ./gradlew build --no-daemon
+      - name: 依存関係の一覧（監査ログ用）
+        run: ./gradlew dependencies --configuration runtimeClasspath --no-daemon | grep -E 'spring-(core|web)|tomcat-embed-core|jackson-databind|mysql-connector' | sort -u | head -20
