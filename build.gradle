@@ -1,7 +1,7 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot' version '3.1.2'
-	id 'io.spring.dependency-management' version '1.1.2'
+	id 'org.springframework.boot' version '3.5.16'
+	id 'io.spring.dependency-management' version '1.1.7'
 }
 
 group = 'com.tattsun'
@@ -14,6 +14,10 @@ java {
 repositories {
 	mavenCentral()
 }
+
+// 組み込み Tomcat を Spring Boot 3.5.16 の既定(10.1.55)より新しい 10.1 系のパッチ版にする。
+// 10.1.56〜10.1.62 で修正された脆弱性への対応。Spring Boot 4.x へ移行するときはこの行を削除する。
+ext['tomcat.version'] = '10.1.62'
 
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-web'
